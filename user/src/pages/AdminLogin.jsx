@@ -43,12 +43,15 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
+          minWidth: 0,
+          maxWidth: "100%",
           "& .MuiOutlinedInput-root": {
             borderRadius: "12px",
             backgroundColor: "#161220",
             color: "#f5f2fa",
             fontSize: "14px",
             minHeight: "52px",
+            minWidth: 0,
             transition:
               "background-color 0.2s, box-shadow 0.2s, border-color 0.2s",
             "& fieldset": {
@@ -68,6 +71,9 @@ const theme = createTheme({
             },
             "& input": {
               padding: "16px 16px",
+              minWidth: 0,
+              width: "100%",
+              boxSizing: "border-box",
               "&::placeholder": {
                 color: "#6b6275",
                 opacity: 1,
@@ -87,6 +93,7 @@ const theme = createTheme({
             color: "#92889e",
             fontSize: "14px",
             fontWeight: 500,
+            maxWidth: "calc(100% - 32px)",
             "&.Mui-focused": {
               color: "#c8b5ff",
               fontWeight: 600,
@@ -103,6 +110,7 @@ const theme = createTheme({
             backgroundColor: "#161220",
             padding: "0 6px",
             borderRadius: "6px",
+            maxWidth: "calc(100% - 24px)",
           },
         },
       },
@@ -175,30 +183,25 @@ export default function AdminLogin() {
       <Box
         component="main"
         sx={{
-          /* ---- Full viewport, but SCROLLABLE ---- */
           minHeight: "100vh",
           "@supports (min-height: 100dvh)": {
             minHeight: "100dvh",
           },
           width: "100%",
-          /* Use flex instead of grid: flex allows content to exceed
-             the viewport and scroll, while grid+placeItems clips it. */
+          maxWidth: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
+          /* stretch so children can shrink to the screen width;
+             the card wrapper centers itself with mx: "auto" */
+          alignItems: "stretch",
           justifyContent: "center",
-          /* allow the page to scroll when the form is taller than
-             the viewport (small phones, keyboard open, error shown) */
           overflowY: "auto",
-          overflowX: "hidden",
-          /* ---- Background fills the element box ---- */
+          /* "clip" avoids creating a scroll container that hides bugs */
+          overflowX: "clip",
           background:
             "radial-gradient(ellipse 80% 60% at 15% 10%, #302044 0%, transparent 60%), radial-gradient(ellipse 80% 60% at 90% 85%, #21152f 0%, transparent 60%), #0e0b13",
-          backgroundAttachment: "scroll",
-          backgroundSize: "cover",
           backgroundRepeat: "no-repeat",
           boxSizing: "border-box",
-          /* padding scales down on small screens */
           padding: "56px 18px 32px",
           "@media (max-width: 600px)": {
             padding: "40px 14px 24px",
@@ -206,24 +209,24 @@ export default function AdminLogin() {
           "@media (max-width: 380px)": {
             padding: "32px 10px 16px",
           },
-          /* Short/landscape: top-align so the form is reachable */
           "@media (max-height: 620px)": {
             justifyContent: "flex-start",
             paddingTop: "40px",
           },
         }}
       >
-        {/* Card wrapper — width is fluid, not fixed */}
+        {/* Card wrapper */}
         <Box
           sx={{
             position: "relative",
             width: "100%",
             maxWidth: 440,
-            /* Let it shrink below maxWidth on narrow screens */
             minWidth: 0,
+            mx: "auto",
+            boxSizing: "border-box",
           }}
         >
-          {/* ---- Logo badge ---- */}
+          {/* Logo badge */}
           <Box
             sx={{
               display: "flex",
@@ -245,7 +248,6 @@ export default function AdminLogin() {
               alt="SUIIT Confessions logo"
               sx={{
                 display: "block",
-                /* Fluid: 64px on small, 76px on large */
                 width: "clamp(64px, 18vw, 76px)",
                 height: "clamp(64px, 18vw, 76px)",
                 borderRadius: "50%",
@@ -257,11 +259,11 @@ export default function AdminLogin() {
             />
           </Box>
 
-          {/* ---- Card ---- */}
+          {/* Card */}
           <Card
             sx={{
-              /* Fluid padding: smaller on phones */
-              padding: "clamp(28px, 7vw, 44px) clamp(16px, 5vw, 30px) clamp(22px, 5vw, 30px)",
+              padding:
+                "clamp(28px, 7vw, 44px) clamp(16px, 5vw, 30px) clamp(22px, 5vw, 30px)",
               border: "1px solid #352a40",
               borderRadius: "clamp(16px, 4vw, 24px)",
               backgroundColor: "rgba(24, 19, 31, 0.92)",
@@ -269,7 +271,10 @@ export default function AdminLogin() {
               boxShadow: "0 24px 80px rgba(0, 0, 0, 0.28)",
               textAlign: "center",
               width: "100%",
+              minWidth: 0,
+              maxWidth: "100%",
               boxSizing: "border-box",
+              overflow: "visible",
             }}
           >
             <Typography variant="h1" component="h1">
@@ -292,9 +297,6 @@ export default function AdminLogin() {
               Sign in to manage received confessions.
             </Typography>
 
-            {/* NOTE: use `gap` in sx instead of the `spacing` prop,
-                because `spacing` is a prop and can't be overridden
-                via sx media queries. */}
             <Stack
               component="form"
               onSubmit={handleLogin}
@@ -302,6 +304,7 @@ export default function AdminLogin() {
                 textAlign: "left",
                 gap: { xs: 2, sm: 2.5 },
                 width: "100%",
+                minWidth: 0,
               }}
             >
               {/* Username */}
@@ -330,7 +333,7 @@ export default function AdminLogin() {
                 slotProps={{
                   input: {
                     endAdornment: (
-                      <InputAdornment position="end">
+                      <InputAdornment position="end" sx={{ flexShrink: 0 }}>
                         <Button
                           onClick={() => setShowPassword((prev) => !prev)}
                           onMouseDown={(event) => event.preventDefault()}
