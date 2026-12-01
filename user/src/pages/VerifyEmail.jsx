@@ -107,7 +107,7 @@ export default function VerifyEmail() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  
+
   // Modal states
   const [showNotice, setShowNotice] = useState(true);
   const [showHowItWorks, setShowHowItWorks] = useState(false);
@@ -320,15 +320,18 @@ export default function VerifyEmail() {
             {/* Link to re-open the How it Works guide */}
             <Button
               onClick={() => setShowHowItWorks(true)}
-              variant="text"
+              variant="contained"
               sx={{
                 mt: 2,
-                color: "#a78bfa",
-                fontSize: "13px",
-                fontWeight: 500,
+                backgroundColor: "#a78bfa",
+                color: "#170e26",
+                fontWeight: 700,
+                fontSize: "14px",
+                textTransform: "none",
+                borderRadius: "12px",
+                px: 3,
                 "&:hover": {
-                  backgroundColor: "transparent",
-                  textDecoration: "underline",
+                  backgroundColor: "#c0adff",
                 },
               }}
             >
@@ -342,6 +345,7 @@ export default function VerifyEmail() {
           open={showNotice}
           onClose={() => {}}
           closeAfterTransition
+          disableRestoreFocus // Fixed: prevents aria-hidden focus error
           slots={{ backdrop: Backdrop }}
           slotProps={{
             backdrop: {
@@ -451,6 +455,7 @@ export default function VerifyEmail() {
           open={showHowItWorks}
           onClose={() => setShowHowItWorks(false)}
           closeAfterTransition
+          disableRestoreFocus // Fixed: prevents aria-hidden focus error
           slots={{ backdrop: Backdrop }}
           slotProps={{
             backdrop: {
@@ -534,7 +539,8 @@ export default function VerifyEmail() {
                     lineHeight: 1.3,
                   }}
                 >
-                   Check your spam folder and verify your <span style={{ color: "#b69af5" }}>university email.</span>
+                  Check your spam folder and verify your{" "}
+                  <span style={{ color: "#b69af5" }}>university email.</span>
                 </Typography>
               </Box>
 
@@ -563,7 +569,10 @@ export default function VerifyEmail() {
                     lineHeight: 1.3,
                   }}
                 >
-                  Once your email is verified, <span style={{ color: "#b69af5" }}>submit your confession.</span>
+                  Once your email is verified,{" "}
+                  <span style={{ color: "#b69af5" }}>
+                    submit your confession.
+                  </span>
                 </Typography>
               </Box>
 
