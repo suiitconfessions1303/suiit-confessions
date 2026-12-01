@@ -511,8 +511,41 @@ export default function VerifyEmail() {
               </Typography>
 
               <Typography variant="h2" id="how-it-works-title">
-                You're just 2 steps away.
+                You're just 3 steps away.
               </Typography>
+
+              {/* Step 1 */}
+              <Box sx={{ mt: 3, textAlign: "left" }}>
+                <Box
+                  sx={{
+                    display: "inline-block",
+                    backgroundColor: "#a78bfa",
+                    color: "#170e26",
+                    fontWeight: 700,
+                    fontSize: "13px",
+                    padding: "4px 12px",
+                    borderRadius: "20px",
+                    mb: 1,
+                  }}
+                >
+                  Step 1
+                </Box>
+                <Typography
+                  sx={{
+                    color: "#f5f2fa",
+                    fontSize: "16px",
+                    fontWeight: 600,
+                    mb: 2,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Enter your university email, then click on the{" "}
+                  <span style={{ color: "#b69af5" }}>
+                    "Send Verification Link"
+                  </span>{" "}
+                  button.
+                </Typography>
+              </Box>
 
               {/* Step 2 */}
               <Box sx={{ mt: 3, textAlign: "left" }}>
@@ -528,7 +561,7 @@ export default function VerifyEmail() {
                     mb: 1,
                   }}
                 >
-                  Step 1
+                  Step 2
                 </Box>
                 <Typography
                   sx={{
@@ -558,7 +591,7 @@ export default function VerifyEmail() {
                     mb: 1,
                   }}
                 >
-                  Step 2
+                  Step 3
                 </Box>
                 <Typography
                   sx={{
