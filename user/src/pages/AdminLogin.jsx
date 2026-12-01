@@ -174,21 +174,42 @@ export default function AdminLogin() {
 
   return (
     <ThemeProvider theme={theme}>
-      <Box
-        component="main"
-        sx={{
-          // Use dvh where supported to avoid mobile browser chrome jump
-          minHeight: "100dvh",
-          display: "grid",
-          placeItems: "center",
-          padding: "56px 18px 32px",
-          background:
-            "radial-gradient(ellipse at 15% 10%, #302044 0%, transparent 40%), radial-gradient(ellipse at 90% 85%, #21152f 0%, transparent 40%), #0e0b13",
-          // Smaller padding on small screens
-          "@media (max-width: 600px)": { padding: "40px 14px 24px" },
-          "@media (max-width: 380px)": { padding: "32px 10px 16px" },
-        }}
-      >
+<Box
+  component="main"
+  sx={{
+    // Fill the full visual viewport on all devices
+    minHeight: "100vh",
+    // Modern browsers: use dynamic viewport height (accounts for mobile UI)
+    "@supports (min-height: 100dvh)": {
+      minHeight: "100dvh",
+    },
+    width: "100%",
+    display: "grid",
+    placeItems: "center",
+    padding: "56px 18px 32px",
+    // Background — sized to the element, not the viewport
+    background:
+      "radial-gradient(ellipse 80% 60% at 15% 10%, #302044 0%, transparent 60%), radial-gradient(ellipse 80% 60% at 90% 85%, #21152f 0%, transparent 60%), #0e0b13",
+    backgroundAttachment: "scroll", // avoid fixed-attachment bugs on iOS
+    backgroundSize: "cover",
+    backgroundRepeat: "no-repeat",
+    // Allow content to determine height if it exceeds viewport (short screens / zoom)
+    overflow: "hidden",
+    boxSizing: "border-box",
+
+    "@media (max-width: 600px)": {
+      padding: "40px 14px 24px",
+    },
+    "@media (max-width: 380px)": {
+      padding: "32px 10px 16px",
+    },
+    // Landscape phones / very short viewports
+    "@media (max-height: 600px)": {
+      padding: "24px 14px 20px",
+      placeItems: "start center",
+    },
+  }}
+>
         <Box sx={{ position: "relative", width: 440, maxWidth: "100%" }}>
           {/* ---- Logo badge ---- */}
           <Box
