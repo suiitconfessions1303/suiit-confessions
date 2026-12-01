@@ -107,7 +107,11 @@ export default function VerifyEmail() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  
+  // Modal states
   const [showNotice, setShowNotice] = useState(true);
+  const [showHowItWorks, setShowHowItWorks] = useState(false);
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -158,6 +162,8 @@ export default function VerifyEmail() {
 
   function closeNotice() {
     setShowNotice(false);
+    // Automatically open the "How it works" guide after closing the first notice
+    setShowHowItWorks(true);
   }
 
   return (
@@ -310,10 +316,28 @@ export default function VerifyEmail() {
                 {error}
               </Box>
             )}
+
+            {/* Link to re-open the How it Works guide */}
+            <Button
+              onClick={() => setShowHowItWorks(true)}
+              variant="text"
+              sx={{
+                mt: 2,
+                color: "#a78bfa",
+                fontSize: "13px",
+                fontWeight: 500,
+                "&:hover": {
+                  backgroundColor: "transparent",
+                  textDecoration: "underline",
+                },
+              }}
+            >
+              How does this work?
+            </Button>
           </>
         </Card>
 
-        {/* Notice Modal */}
+        {/* FIRST MODAL: Notice */}
         <Modal
           open={showNotice}
           onClose={() => {}}
@@ -417,6 +441,174 @@ export default function VerifyEmail() {
                 }}
               >
                 I understand
+              </Button>
+            </Box>
+          </Fade>
+        </Modal>
+
+        {/* SECOND MODAL: How it works (Steps 2 & 3) */}
+        <Modal
+          open={showHowItWorks}
+          onClose={() => setShowHowItWorks(false)}
+          closeAfterTransition
+          slots={{ backdrop: Backdrop }}
+          slotProps={{
+            backdrop: {
+              timeout: 500,
+              sx: {
+                backgroundColor: "rgba(8, 6, 12, 0.78)",
+                backdropFilter: "blur(8px)",
+              },
+            },
+          }}
+        >
+          <Fade in={showHowItWorks}>
+            <Box
+              sx={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                width: "min(100%, 430px)",
+                padding: "34px 32px 30px",
+                border: "1px solid #55406b",
+                borderRadius: "20px",
+                backgroundColor: "#18131f",
+                boxShadow: "0 24px 90px rgba(0, 0, 0, 0.5)",
+                outline: "none",
+                "@keyframes noticeEnter": {
+                  from: {
+                    opacity: 0,
+                    transform: "translate(-50%, -48%) scale(0.98)",
+                  },
+                  to: {
+                    opacity: 1,
+                    transform: "translate(-50%, -50%) scale(1)",
+                  },
+                },
+                animation: "noticeEnter 0.25s ease-out",
+              }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="how-it-works-title"
+            >
+              <Typography
+                component="p"
+                sx={{
+                  margin: "0 0 12px",
+                  color: "#b49bdc",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  letterSpacing: "2px",
+                }}
+              >
+                HOW IT WORKS
+              </Typography>
+
+              <Typography variant="h2" id="how-it-works-title">
+                Just 3 steps away.
+              </Typography>
+
+              {/* Step 2 */}
+              <Box sx={{ mt: 3, textAlign: "left" }}>
+                <Box
+                  sx={{
+                    display: "inline-block",
+                    backgroundColor: "#a78bfa",
+                    color: "#170e26",
+                    fontWeight: 700,
+                    fontSize: "13px",
+                    padding: "4px 12px",
+                    borderRadius: "20px",
+                    mb: 1,
+                  }}
+                >
+                  Step 2
+                </Box>
+                <Typography
+                  sx={{
+                    color: "#f5f2fa",
+                    fontSize: "16px",
+                    fontWeight: 600,
+                    mb: 1,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Verify your <span style={{ color: "#b69af5" }}>university email.</span>
+                </Typography>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1,
+                    backgroundColor: "#21182e",
+                    border: "1px solid #55406b",
+                    borderRadius: "10px",
+                    padding: "10px 14px",
+                  }}
+                >
+                  <Typography
+                    sx={{ color: "#d9ccff", fontSize: "13px", lineHeight: 1.5 }}
+                  >
+                    Check your spam folder if you don't see the link.
+                  </Typography>
+                </Box>
+              </Box>
+
+              {/* Step 3 */}
+              <Box sx={{ mt: 3, textAlign: "left" }}>
+                <Box
+                  sx={{
+                    display: "inline-block",
+                    backgroundColor: "#a78bfa",
+                    color: "#170e26",
+                    fontWeight: 700,
+                    fontSize: "13px",
+                    padding: "4px 12px",
+                    borderRadius: "20px",
+                    mb: 1,
+                  }}
+                >
+                  Step 3
+                </Box>
+                <Typography
+                  sx={{
+                    color: "#f5f2fa",
+                    fontSize: "16px",
+                    fontWeight: 600,
+                    mb: 1,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Once your email is verified, <span style={{ color: "#b69af5" }}>submit your confession.</span>
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "#b5adbf",
+                    fontSize: "13px",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  Write what's on your mind, take a breath, and say it in your own words.
+                </Typography>
+              </Box>
+
+              <Button
+                onClick={() => setShowHowItWorks(false)}
+                fullWidth
+                sx={{
+                  marginTop: "28px",
+                  minHeight: "48px",
+                  padding: "13px 16px",
+                  borderRadius: "12px",
+                  backgroundColor: "#a78bfa",
+                  color: "#170e26",
+                  fontWeight: 700,
+                  textTransform: "none",
+                  "&:hover": { backgroundColor: "#c0adff" },
+                }}
+              >
+                Got it, let's go!
               </Button>
             </Box>
           </Fade>
