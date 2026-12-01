@@ -78,7 +78,6 @@ const theme = createTheme({
                 caretColor: "#f5f2fa",
                 transition: "background-color 9999s ease-in-out 0s",
               },
-              // Prevent iOS zoom on focus (must be ≥16px)
               "@media (max-width: 600px)": {
                 fontSize: "16px",
               },
@@ -124,7 +123,6 @@ const theme = createTheme({
             backgroundColor: "#c0adff",
             transform: "translateY(-1px)",
           },
-          // Only lift on devices with hover (prevents sticky hover on touch)
           "@media (hover: none)": {
             "&:hover:not(:disabled)": {
               transform: "none",
@@ -174,43 +172,57 @@ export default function AdminLogin() {
 
   return (
     <ThemeProvider theme={theme}>
-<Box
-  component="main"
-  sx={{
-    // Fill the full visual viewport on all devices
-    minHeight: "100vh",
-    // Modern browsers: use dynamic viewport height (accounts for mobile UI)
-    "@supports (min-height: 100dvh)": {
-      minHeight: "100dvh",
-    },
-    width: "100%",
-    display: "grid",
-    placeItems: "center",
-    padding: "56px 18px 32px",
-    // Background — sized to the element, not the viewport
-    background:
-      "radial-gradient(ellipse 80% 60% at 15% 10%, #302044 0%, transparent 60%), radial-gradient(ellipse 80% 60% at 90% 85%, #21152f 0%, transparent 60%), #0e0b13",
-    backgroundAttachment: "scroll", // avoid fixed-attachment bugs on iOS
-    backgroundSize: "cover",
-    backgroundRepeat: "no-repeat",
-    // Allow content to determine height if it exceeds viewport (short screens / zoom)
-    overflow: "hidden",
-    boxSizing: "border-box",
-
-    "@media (max-width: 600px)": {
-      padding: "40px 14px 24px",
-    },
-    "@media (max-width: 380px)": {
-      padding: "32px 10px 16px",
-    },
-    // Landscape phones / very short viewports
-    "@media (max-height: 600px)": {
-      padding: "24px 14px 20px",
-      placeItems: "start center",
-    },
-  }}
->
-        <Box sx={{ position: "relative", width: 440, maxWidth: "100%" }}>
+      <Box
+        component="main"
+        sx={{
+          /* ---- Full viewport, but SCROLLABLE ---- */
+          minHeight: "100vh",
+          "@supports (min-height: 100dvh)": {
+            minHeight: "100dvh",
+          },
+          width: "100%",
+          /* Use flex instead of grid: flex allows content to exceed
+             the viewport and scroll, while grid+placeItems clips it. */
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          /* allow the page to scroll when the form is taller than
+             the viewport (small phones, keyboard open, error shown) */
+          overflowY: "auto",
+          overflowX: "hidden",
+          /* ---- Background fills the element box ---- */
+          background:
+            "radial-gradient(ellipse 80% 60% at 15% 10%, #302044 0%, transparent 60%), radial-gradient(ellipse 80% 60% at 90% 85%, #21152f 0%, transparent 60%), #0e0b13",
+          backgroundAttachment: "scroll",
+          backgroundSize: "cover",
+          backgroundRepeat: "no-repeat",
+          boxSizing: "border-box",
+          /* padding scales down on small screens */
+          padding: "56px 18px 32px",
+          "@media (max-width: 600px)": {
+            padding: "40px 14px 24px",
+          },
+          "@media (max-width: 380px)": {
+            padding: "32px 10px 16px",
+          },
+          /* Short/landscape: top-align so the form is reachable */
+          "@media (max-height: 620px)": {
+            justifyContent: "flex-start",
+            paddingTop: "40px",
+          },
+        }}
+      >
+        {/* Card wrapper — width is fluid, not fixed */}
+        <Box
+          sx={{
+            position: "relative",
+            width: "100%",
+            maxWidth: 440,
+            /* Let it shrink below maxWidth on narrow screens */
+            minWidth: 0,
+          }}
+        >
           {/* ---- Logo badge ---- */}
           <Box
             sx={{
@@ -233,19 +245,14 @@ export default function AdminLogin() {
               alt="SUIIT Confessions logo"
               sx={{
                 display: "block",
-                width: 76,
-                height: 76,
+                /* Fluid: 64px on small, 76px on large */
+                width: "clamp(64px, 18vw, 76px)",
+                height: "clamp(64px, 18vw, 76px)",
                 borderRadius: "50%",
                 objectFit: "cover",
                 backgroundColor: "#9b73ed",
                 boxShadow:
                   "0 12px 32px rgba(155, 115, 237, 0.35), 0 0 0 6px #18131f",
-                "@media (max-width: 600px)": {
-                  width: 64,
-                  height: 64,
-                  boxShadow:
-                    "0 10px 26px rgba(155, 115, 237, 0.35), 0 0 0 5px #18131f",
-                },
               }}
             />
           </Box>
@@ -253,21 +260,16 @@ export default function AdminLogin() {
           {/* ---- Card ---- */}
           <Card
             sx={{
-              padding: "44px 30px 30px",
+              /* Fluid padding: smaller on phones */
+              padding: "clamp(28px, 7vw, 44px) clamp(16px, 5vw, 30px) clamp(22px, 5vw, 30px)",
               border: "1px solid #352a40",
-              borderRadius: "24px",
+              borderRadius: "clamp(16px, 4vw, 24px)",
               backgroundColor: "rgba(24, 19, 31, 0.92)",
               backgroundImage: "none",
               boxShadow: "0 24px 80px rgba(0, 0, 0, 0.28)",
               textAlign: "center",
-              "@media (max-width: 600px)": {
-                padding: "40px 22px 26px",
-                borderRadius: "20px",
-              },
-              "@media (max-width: 380px)": {
-                padding: "36px 16px 22px",
-                borderRadius: "16px",
-              },
+              width: "100%",
+              boxSizing: "border-box",
             }}
           >
             <Typography variant="h1" component="h1">
@@ -279,11 +281,10 @@ export default function AdminLogin() {
               sx={{
                 margin: "12px auto 28px",
                 color: "#b5adbf",
-                fontSize: "14px",
+                fontSize: "clamp(13px, 3.5vw, 14px)",
                 lineHeight: 1.7,
                 maxWidth: "320px",
                 "@media (max-width: 600px)": {
-                  fontSize: "13px",
                   margin: "10px auto 24px",
                 },
               }}
@@ -291,13 +292,16 @@ export default function AdminLogin() {
               Sign in to manage received confessions.
             </Typography>
 
+            {/* NOTE: use `gap` in sx instead of the `spacing` prop,
+                because `spacing` is a prop and can't be overridden
+                via sx media queries. */}
             <Stack
               component="form"
               onSubmit={handleLogin}
-              spacing={2.5}
               sx={{
                 textAlign: "left",
-                "@media (max-width: 600px)": { spacing: 2 },
+                gap: { xs: 2, sm: 2.5 },
+                width: "100%",
               }}
             >
               {/* Username */}
