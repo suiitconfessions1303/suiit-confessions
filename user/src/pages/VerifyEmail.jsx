@@ -530,29 +530,12 @@ export default function VerifyEmail() {
                     color: "#f5f2fa",
                     fontSize: "16px",
                     fontWeight: 600,
-                    mb: 1,
+                    mb: 2,
                     lineHeight: 1.3,
                   }}
                 >
                    Check your spam folder and verify your <span style={{ color: "#b69af5" }}>university email.</span>
                 </Typography>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                    backgroundColor: "#21182e",
-                    border: "1px solid #55406b",
-                    borderRadius: "10px",
-                    padding: "10px 14px",
-                  }}
-                >
-                  <Typography
-                    sx={{ color: "#d9ccff", fontSize: "13px", lineHeight: 1.5 }}
-                  >
-                    Check your spam folder if you don't see the link.
-                  </Typography>
-                </Box>
               </Box>
 
               {/* Step 3 */}
