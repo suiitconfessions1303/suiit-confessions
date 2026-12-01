@@ -23,7 +23,7 @@ const theme = createTheme({
     h1: {
       fontFamily: '"Playfair Display", serif',
       fontWeight: 600,
-      fontSize: "clamp(32px, 7vw, 40px)",
+      fontSize: "clamp(26px, 6vw, 40px)",
       lineHeight: 1.2,
       letterSpacing: "-0.5px",
       color: "#f5f2fa",
@@ -72,13 +72,15 @@ const theme = createTheme({
                 color: "#6b6275",
                 opacity: 1,
               },
-              // Hide the browser's native reveal icon (Edge) so there aren't two eyes
               "&::-ms-reveal, &::-ms-clear": { display: "none" },
-              // Autofill without painting a separate box
               "&:-webkit-autofill": {
                 WebkitTextFillColor: "#f5f2fa",
                 caretColor: "#f5f2fa",
                 transition: "background-color 9999s ease-in-out 0s",
+              },
+              // Prevent iOS zoom on focus (must be ≥16px)
+              "@media (max-width: 600px)": {
+                fontSize: "16px",
               },
             },
           },
@@ -89,6 +91,9 @@ const theme = createTheme({
             "&.Mui-focused": {
               color: "#c8b5ff",
               fontWeight: 600,
+            },
+            "@media (max-width: 600px)": {
+              fontSize: "15px",
             },
           },
           "& .MuiInputLabel-outlined": {
@@ -118,6 +123,12 @@ const theme = createTheme({
           "&:hover:not(:disabled)": {
             backgroundColor: "#c0adff",
             transform: "translateY(-1px)",
+          },
+          // Only lift on devices with hover (prevents sticky hover on touch)
+          "@media (hover: none)": {
+            "&:hover:not(:disabled)": {
+              transform: "none",
+            },
           },
           "&.Mui-disabled": {
             backgroundColor: "#a78bfa",
@@ -166,13 +177,16 @@ export default function AdminLogin() {
       <Box
         component="main"
         sx={{
-          minHeight: "100vh",
+          // Use dvh where supported to avoid mobile browser chrome jump
+          minHeight: "100dvh",
           display: "grid",
           placeItems: "center",
           padding: "56px 18px 32px",
           background:
             "radial-gradient(ellipse at 15% 10%, #302044 0%, transparent 40%), radial-gradient(ellipse at 90% 85%, #21152f 0%, transparent 40%), #0e0b13",
-          "@media (max-width: 480px)": { padding: "56px 12px 18px" },
+          // Smaller padding on small screens
+          "@media (max-width: 600px)": { padding: "40px 14px 24px" },
+          "@media (max-width: 380px)": { padding: "32px 10px 16px" },
         }}
       >
         <Box sx={{ position: "relative", width: 440, maxWidth: "100%" }}>
@@ -186,6 +200,10 @@ export default function AdminLogin() {
               position: "relative",
               zIndex: 2,
               pointerEvents: "none",
+              "@media (max-width: 600px)": {
+                marginTop: "-32px",
+                marginBottom: "-24px",
+              },
             }}
           >
             <Box
@@ -201,6 +219,12 @@ export default function AdminLogin() {
                 backgroundColor: "#9b73ed",
                 boxShadow:
                   "0 12px 32px rgba(155, 115, 237, 0.35), 0 0 0 6px #18131f",
+                "@media (max-width: 600px)": {
+                  width: 64,
+                  height: 64,
+                  boxShadow:
+                    "0 10px 26px rgba(155, 115, 237, 0.35), 0 0 0 5px #18131f",
+                },
               }}
             />
           </Box>
@@ -215,9 +239,13 @@ export default function AdminLogin() {
               backgroundImage: "none",
               boxShadow: "0 24px 80px rgba(0, 0, 0, 0.28)",
               textAlign: "center",
-              "@media (max-width: 480px)": {
-                padding: "40px 21px 24px",
-                borderRadius: "19px",
+              "@media (max-width: 600px)": {
+                padding: "40px 22px 26px",
+                borderRadius: "20px",
+              },
+              "@media (max-width: 380px)": {
+                padding: "36px 16px 22px",
+                borderRadius: "16px",
               },
             }}
           >
@@ -233,6 +261,10 @@ export default function AdminLogin() {
                 fontSize: "14px",
                 lineHeight: 1.7,
                 maxWidth: "320px",
+                "@media (max-width: 600px)": {
+                  fontSize: "13px",
+                  margin: "10px auto 24px",
+                },
               }}
             >
               Sign in to manage received confessions.
@@ -242,7 +274,10 @@ export default function AdminLogin() {
               component="form"
               onSubmit={handleLogin}
               spacing={2.5}
-              sx={{ textAlign: "left" }}
+              sx={{
+                textAlign: "left",
+                "@media (max-width: 600px)": { spacing: 2 },
+              }}
             >
               {/* Username */}
               <TextField
@@ -329,6 +364,7 @@ export default function AdminLogin() {
                     borderRadius: "10px",
                     fontSize: "13px",
                     overflowWrap: "anywhere",
+                    wordBreak: "break-word",
                     "& .MuiAlert-icon": { color: "#ffb4c0" },
                   }}
                 >
