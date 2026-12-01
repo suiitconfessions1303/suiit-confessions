@@ -506,7 +506,7 @@ export default function VerifyEmail() {
               </Typography>
 
               <Typography variant="h2" id="how-it-works-title">
-                Just 3 steps away.
+                You're just 2 steps away.
               </Typography>
 
               {/* Step 2 */}
@@ -523,7 +523,7 @@ export default function VerifyEmail() {
                     mb: 1,
                   }}
                 >
-                  Step 2
+                  Step 1
                 </Box>
                 <Typography
                   sx={{
@@ -534,7 +534,7 @@ export default function VerifyEmail() {
                     lineHeight: 1.3,
                   }}
                 >
-                  Verify your <span style={{ color: "#b69af5" }}>university email.</span>
+                   Check your spam folder and verify your <span style={{ color: "#b69af5" }}>university email.</span>
                 </Typography>
                 <Box
                   sx={{
@@ -569,7 +569,7 @@ export default function VerifyEmail() {
                     mb: 1,
                   }}
                 >
-                  Step 3
+                  Step 2
                 </Box>
                 <Typography
                   sx={{
@@ -581,15 +581,6 @@ export default function VerifyEmail() {
                   }}
                 >
                   Once your email is verified, <span style={{ color: "#b69af5" }}>submit your confession.</span>
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "#b5adbf",
-                    fontSize: "13px",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  Write what's on your mind, take a breath, and say it in your own words.
                 </Typography>
               </Box>
 
