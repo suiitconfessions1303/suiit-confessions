@@ -76,6 +76,14 @@ export default function App() {
             }
           />
           <Route
+            path="/admin/inbox/:confessionId"
+            element={
+              <AdminRoute>
+                <AdminDashboard />
+              </AdminRoute>
+            }
+          />
+          <Route
             path="/admin/profile"
             element={
               <AdminRoute>

@@ -3,7 +3,7 @@ import { colors } from "../theme";
 
 function Stat({ label, value, suffix = "" }) {
   return (
-    <Box sx={{ px: { xs: 2, md: 3 }, py: 2, minWidth: 0 }}>
+    <Box sx={{ px: { xs: 1, md: 3 }, py: 2, minWidth: 0 }}>
       <Typography
         sx={{ color: colors.muted, fontSize: "12px", fontWeight: 500 }}
       >
@@ -52,6 +52,7 @@ export default function StatsStrip({ stats }) {
         borderRadius: "18px",
         backgroundColor: "rgba(24, 19, 31, 0.92)",
         overflow: "hidden",
+        px: { xs: 2, md: 1 },
         "& > *": {
           borderLeft: `1px solid ${colors.line}`,
           borderTop: `1px solid ${colors.line}`,

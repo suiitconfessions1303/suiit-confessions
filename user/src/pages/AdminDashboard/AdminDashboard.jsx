@@ -1,14 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  Alert,
-  Box,
-  Button,
-  Dialog,
-  DialogContent,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { useNavigate, useParams } from "react-router-dom";
+import { Alert, Box, Button, Stack, Typography } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import api from "../../api";
 import theme, { colors, pageBackground } from "./theme";
@@ -24,13 +16,12 @@ import EmptyState from "./components/EmptyState";
 
 function Dashboard() {
   const navigate = useNavigate();
+  const { confessionId } = useParams();
   const [confessions, setConfessions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busyId, setBusyId] = useState("");
   const [pendingDeleteId, setPendingDeleteId] = useState("");
-  const [queuedDeleteId, setQueuedDeleteId] = useState("");
-  const [selectedId, setSelectedId] = useState("");
   const [sort, setSort] = useState("newest");
 
   const load = useCallback(async () => {
@@ -68,7 +59,9 @@ function Dashboard() {
     try {
       await api.delete(`/admin/confessions/${id}`);
       setConfessions((cur) => cur.filter((c) => c._id !== id));
-      setSelectedId((cur) => (cur === id ? "" : cur));
+      if (id === confessionId) {
+        navigate("/admin/inbox", { replace: true });
+      }
     } catch (err) {
       setError(err.response?.data?.message || "Could not delete confession.");
     } finally {
@@ -94,24 +87,13 @@ function Dashboard() {
     });
   }, [confessions, sort]);
 
-  const selected = visible.find((c) => c._id === selectedId);
+  const selected = visible.find((c) => c._id === confessionId);
+  const selectedNumber =
+    visible.length -
+    visible.findIndex((confession) => confession._id === confessionId);
 
   function handleSelect(id) {
-    if (document.activeElement instanceof HTMLElement) {
-      document.activeElement.blur();
-    }
-    setSelectedId(id);
-  }
-
-  function handleDeleteRequest(id) {
-    setQueuedDeleteId(id);
-    setSelectedId("");
-  }
-
-  function handleDetailsExited() {
-    if (!queuedDeleteId) return;
-    setPendingDeleteId(queuedDeleteId);
-    setQueuedDeleteId("");
+    navigate(`/admin/inbox/${encodeURIComponent(id)}`);
   }
 
   return (
@@ -125,42 +107,14 @@ function Dashboard() {
 
         <Box
           component="main"
-          sx={{ p: { xs: 2, sm: 3, lg: 5 }, maxWidth: 1280, mx: "auto" }}
+          sx={{
+            px: confessionId ? 0 : { xs: 1, sm: 3, lg: 5 },
+            py: confessionId ? 0 : { xs: 1, sm: 3, lg: 5 },
+            maxWidth: confessionId ? "none" : 1280,
+            mx: confessionId ? 0 : "auto",
+          }}
         >
           <Stack spacing={3}>
-            <Stack
-              direction={{ xs: "column", sm: "row" }}
-              spacing={2}
-              sx={{
-                justifyContent: "space-between",
-                alignItems: { sm: "center" },
-              }}
-            >
-              <Box>
-                <Typography variant="h1" component="h1">
-                  Confession inbox
-                </Typography>
-                <Typography
-                  sx={{ mt: 0.75, color: "#b5adbf", fontSize: "14px" }}
-                >
-                  Read and manage student submissions privately.
-                </Typography>
-              </Box>
-              <Button
-                variant="outlined"
-                color="primary"
-                onClick={handleRefresh}
-                disabled={loading}
-                sx={{ display: { xs: "none", sm: "inline-flex" } }}
-              >
-                Refresh
-              </Button>
-            </Stack>
-
-            <StatsStrip stats={stats} />
-
-            <Toolbar sort={sort} onSort={setSort} />
-
             {error && (
               <Alert
                 severity="error"
@@ -177,60 +131,104 @@ function Dashboard() {
               </Alert>
             )}
 
-            {loading ? (
-              <EmptyState
-                loading
-                title="Loading confessions..."
-                text="Checking for new student submissions."
-              />
-            ) : confessions.length === 0 ? (
-              <EmptyState
-                title="No confessions yet"
-                text="New submissions will appear here."
-              />
+            {confessionId ? (
+              loading ? (
+                <EmptyState
+                  loading
+                  title="Loading confession..."
+                  text="Checking the submission details."
+                />
+              ) : selected ? (
+                <ConfessionDetail
+                  item={selected}
+                  number={selectedNumber}
+                  busy={busyId === selected._id}
+                  onDelete={setPendingDeleteId}
+                  onClose={() => navigate("/admin/inbox")}
+                />
+              ) : (
+                <Stack spacing={2} alignItems="flex-start">
+                  <EmptyState
+                    title={
+                      error
+                        ? "Unable to load confession"
+                        : "Confession not found"
+                    }
+                    text={
+                      error
+                        ? "Please try again from the inbox."
+                        : "This confession may have been deleted."
+                    }
+                  />
+                  <Button
+                    variant="outlined"
+                    color="primary"
+                    onClick={() => navigate("/admin/inbox")}
+                  >
+                    Back to inbox
+                  </Button>
+                </Stack>
+              )
             ) : (
-              <ConfessionList items={visible} onSelect={handleSelect} />
+              <>
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  spacing={2}
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: { sm: "center" },
+                  }}
+                >
+                  <Box>
+                    <Typography variant="h1" component="h1">
+                      Confession inbox
+                    </Typography>
+                    <Typography
+                      sx={{ mt: 0.75, color: "#b5adbf", fontSize: "14px" }}
+                    >
+                      Read and manage student submissions privately.
+                    </Typography>
+                  </Box>
+                  <Button
+                    variant="outlined"
+                    color="primary"
+                    onClick={handleRefresh}
+                    disabled={loading}
+                    sx={{ display: { xs: "none", sm: "inline-flex" } }}
+                  >
+                    Refresh
+                  </Button>
+                </Stack>
+
+                <StatsStrip stats={stats} />
+                <Toolbar sort={sort} onSort={setSort} />
+
+                {loading ? (
+                  <EmptyState
+                    loading
+                    title="Loading confessions..."
+                    text="Checking for new student submissions."
+                  />
+                ) : confessions.length === 0 ? (
+                  <EmptyState
+                    title="No confessions yet"
+                    text="New submissions will appear here."
+                  />
+                ) : (
+                  <ConfessionList
+                    items={visible}
+                    onSelect={handleSelect}
+                    onDelete={setPendingDeleteId}
+                    onPost={
+                      undefined /* wire to your POST /admin/confessions/:id/publish when ready */
+                    }
+                  />
+                )}
+              </>
             )}
           </Stack>
         </Box>
       </Box>
-
-      <Dialog
-        open={Boolean(selected)}
-        onClose={() => setSelectedId("")}
-        maxWidth="md"
-        fullWidth
-        scroll="paper"
-        slotProps={{
-          transition: {
-            onExited: handleDetailsExited,
-          },
-          paper: {
-            sx: {
-              maxHeight: "calc(100vh - 32px)",
-              overflow: "hidden",
-            },
-          },
-        }}
-      >
-        {selected && (
-          <DialogContent
-            sx={{
-              p: 0,
-              overflow: "hidden",
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <ConfessionDetail
-              item={selected}
-              busy={busyId === selected._id}
-              onDelete={handleDeleteRequest}
-              onClose={() => setSelectedId("")}
-            />
-          </DialogContent>
-        )}
-      </Dialog>
 
       <DeleteDialog
         open={Boolean(pendingDeleteId)}

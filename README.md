@@ -106,18 +106,22 @@ cd user
 npm install
 ```
 
-Configure your frontend API URL according to your backend configuration.
+The development server proxies API requests to the local backend on port 5000
+by default.
 
 Start the frontend:
 
 ```bash
-npm start
+npm run dev
 ```
 
 The application will be available at:
 
-- Frontend: `http://localhost:3000`
+- Frontend: `http://localhost:6969`
 - Backend: `http://localhost:5000`
+
+If the backend uses another port or host, set `VITE_API_PROXY_TARGET` in
+`user/.env` to that backend's base URL.
 
 ## 🚀 Deployment
 

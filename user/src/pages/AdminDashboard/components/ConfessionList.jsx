@@ -1,7 +1,24 @@
-import { Box } from "@mui/material";
+import { Box, useMediaQuery, useTheme } from "@mui/material";
 import ConfessionListItem from "./ConfessionListItem";
+import ConfessionTable from "./ConfessionTable";
 
-export default function ConfessionList({ items, onSelect }) {
+export default function ConfessionList({ items, onSelect, onPost, onDelete }) {
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
+
+  // Desktop: Table layout (like the screenshot)
+  if (isDesktop) {
+    return (
+      <ConfessionTable
+        items={items}
+        onSelect={onSelect}
+        onPost={onPost}
+        onDelete={onDelete}
+      />
+    );
+  }
+
+  // Mobile / Tablet: Existing card grid (unchanged)
   return (
     <Box
       component="ul"
@@ -16,7 +33,7 @@ export default function ConfessionList({ items, onSelect }) {
         gap: 2,
         listStyle: "none",
         m: 0,
-        p: 0,
+        p: { xs: 0, sm: 3 },
       }}
     >
       {items.map((item, index) => (
